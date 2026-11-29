@@ -1,8 +1,8 @@
-# Panduan Lengkap ArcGIS Pro & ArcMap AI Agent + MCP Studio v1.6.5
+# Panduan Lengkap ArcGIS Pro & ArcMap AI Agent + MCP Studio v1.6.6
 
-Selamat datang di panduan resmi **AhzaStudio AI Agent & MCP Studio v1.6.5**. Versi ini menyatukan dukungan **ArcGIS Pro 3.0 s/d 3.7+** dan **ArcMap 10.3 s/d 10.8.2** dalam **1 Lisensi Terpadu** pada perangkat yang sama, dilengkapi pencocokan kolom tabel layout pintar non-destruktif, pembuatan folder & File Geodatabase otomatis saat ekspor multi-layer, port MCP permanen terpisah antara ArcGIS Pro (`8000`) dan ArcMap (`8001`), dukungan **FreeLLMAPI (Local)**, serta model **Gemini 4** & Free Tier.
+Selamat datang di panduan resmi **AhzaStudio AI Agent & MCP Studio v1.6.6**. Versi ini menyatukan dukungan **ArcGIS Pro 3.0 s/d 3.7+** dan **ArcMap 10.3 s/d 10.8.2** dalam **1 Lisensi Terpadu** pada perangkat yang sama, kini hadir dengan **3 Tab Terpisah** (`AI Spatial Chat`, `Pengaturan API`, `Server & Log`) di Dockpane ArcGIS Pro, **Mode Kompak Otomatis Pollinations Gratis (< 16.000 karakter)** agar langsung bisa chat tanpa error *Payload Too Large*, pencocokan kolom tabel layout pintar non-destruktif, ekspor multi-layer auto-folder, port MCP permanen (`8000` Pro & `8001` ArcMap), **FreeLLMAPI (Local)**, dan **Google Gemini 4**.
 
-## 1. Unduhan Resmi v1.6.5
+## 1. Unduhan Resmi v1.6.6
 
 | Edisi | Berkas Installer | Kompatibilitas |
 | :--- | :--- | :--- |
@@ -13,26 +13,29 @@ Keduanya otomatis mendapatkan **Free Trial 3 Hari** penuh saat pertama kali dipa
 
 ---
 
-## 2. Pembaruan Utama v1.6.5
+## 2. Pembaruan Utama v1.6.6
 
-- **Pencocokan Kolom Tabel Layout Pintar & Non-Destruktif:** Pembuatan tabel koordinat/atribut ke Page Layout mengikuti foto contoh atau daftar kolom referensi (misalnya `No | Nama | X | Y`) kini otomatis menyesuaikan kolom ke atribut asli layer **tanpa error** dan **tanpa menambah/mengubah field shapefile asli**.
-- **Nomor Urut Virtual (`No`) & ID Titik Fleksibel:** Kolom nomor urut (`No` / `Nomor`) otomatis terisi `1, 2, 3, ...` secara virtual tanpa tertukar kode titik atau koordinat, sedangkan kolom nama/identitas titik otomatis mengenali berbagai format penamaan lapangan (`KODE`, `NAMA`, `TITIK`, `PATOK`, `PILAR`, `BM`, `STA`, hingga nama kolom kustom) serta fallback koordinat geometri otomatis.
-- **Ekspor Multi-Layer & Pembuatan Folder/GDB Otomatis:** Konversi satu maupun banyak layer sekaligus ke `.shp`, `.geojson`, `.xlsx`, `.csv`, atau File Geodatabase otomatis membuat folder tujuan maupun `.gdb` baru jika belum tersedia.
-- **Port MCP Permanen Anti-Bentrok (Pro `8000` & ArcMap `8001`):** ArcMap MCP Studio selalu berjalan di port tetap `http://127.0.0.1:8001/mcp` sehingga stabil dibuka bersamaan dengan ArcGIS Pro (`8000`), dilengkapi kompatibilitas penuh tombol **Sinkronkan Klien & Skill** dan **Salin JSON** untuk Antigravity, Cursor, Claude Desktop, Claude Code, Gemini CLI, OpenCode, dan Hermes Agent.
+- **Dockpane ArcGIS Pro 3 Tab Terpisah (`AI Spatial Chat` | `Pengaturan API` | `Server & Log`):** Tampilan panel samping ArcGIS Pro kini serapi ArcMap Studio. Layar chat penuh tanpa terdesak form pengaturan, dan API Key tersembunyi di tab tersendiri saat presentasi atau *screen-share*.
+- **Mode Kompak Otomatis Pollinations Gratis + Dukungan API Key Opsional:** Provider bawaan **Pollinations (Free - Tanpa API Key)** kini otomatis meringkas prompt, konteks layer, dan 12 tool inti agar tetap di bawah batas 16.000 karakter Classic API (bebas error HTTP 413 di ArcGIS Pro maupun ArcMap). Jika memiliki API Key Pollinations (`enter.pollinations.ai`), cukup tempel di tab **Pengaturan API** untuk mengaktifkan akses penuh.
+- **Pencocokan Kolom Tabel Layout Pintar & Non-Destruktif:** Pembuatan tabel koordinat/atribut ke Page Layout mengikuti contoh referensi (`No | Nama | X | Y`) otomatis menyesuaikan kolom ke atribut asli layer **tanpa error** dan **tanpa mengubah field shapefile asli**.
+- **Ekspor Multi-Layer Auto-Folder & Port ArcMap Permanen (`8001`):** Ekspor ke `.shp`, `.geojson`, `.xlsx`, `.csv`, atau `.gdb` otomatis membuat folder/geodatabase tujuan, sementara ArcMap MCP Studio selalu berjalan di port tetap `http://127.0.0.1:8001/mcp` bebas bentrok dengan ArcGIS Pro (`8000`).
 
 ---
 
 ## 3. Panduan Cepat ArcGIS Pro 3.0 - 3.7+
 
 1. Tutup seluruh jendela ArcGIS Pro.
-2. Jalankan `ArcGISPro_AI_Studio_Setup.exe` dan ikuti wizard hingga selesai.
+2. Pastikan ukuran file `ArcGISPro_AI_Studio_Setup.exe` utuh (~19,5 MB), lalu jalankan hingga selesai.
 3. Buka ArcGIS Pro dan buka project `.aprx` Anda.
 4. **Jika tab `AI AGENT (MCP)` atau Add-In belum muncul (khususnya ArcGIS Pro 3.3 / 3.4+):**
    - Buka menu **Project** -> **Add-In Manager** -> tab **Options**.
    - Pada bagian kebijakan keamanan di bawah, pilih **Load all Add-Ins without restrictions (Least Secure)**.
    - Tutup seluruh jendela ArcGIS Pro lalu buka kembali; tab **AI AGENT (MCP)** akan langsung tampil di Ribbon.
 5. Masuk ke tab Ribbon **AI AGENT (MCP)**:
-   - Klik **Panel MCP** untuk membuka panel chat AI Spatial Specialist dan pengaturan API Key (mendukung **FreeLLMAPI (Local)**, **Google Gemini 4**, tombol pintas portal API Key tiap provider, serta tombol **Deteksi Otomatis** dan **Tes Koneksi**).
+   - Klik **Panel MCP** untuk membuka Dockpane 3 tab:
+     - **AI Spatial Chat:** Chat langsung ke project/peta aktif.
+     - **Pengaturan API:** Atur provider (**Pollinations Gratis**, **Google Gemini 4 / Flash**, **Groq**, **FreeLLMAPI (Local)**, **9Router**, dll.), tombol pintas portal API Key, **Deteksi Otomatis**, **Tes Koneksi**, dan **Simpan & Kembali ke Chat**.
+     - **Server & Log:** Pantau endpoint lokal (`127.0.0.1:9876`), riwayat eksekusi, dan tombol aksi cepat.
    - Klik **Sinkron Klien MCP** untuk mendaftarkan 43 tool spasial beserta skill *CAT Spatial Specialist* (Topologi, Raster Calculator & Indeks Spektral, serta Replika Layout Bersih `.mxd`) ke Antigravity, Claude Desktop, Claude Code, Cursor, Gemini CLI, OpenCode, dan Hermes Agent.
    - Klik **MCP Konektor** jika ingin terhubung ke ChatGPT, Google Gemini Web, atau Claude.ai Web melalui `https://mcpro.ahzastudio.web.id/mcp`.
 
@@ -47,15 +50,15 @@ Keduanya otomatis mendapatkan **Free Trial 3 Hari** penuh saat pertama kali dipa
 4. Tampilkan toolbar **ArcMap MCP Studio** (4 tombol: *Start Bridge*, *Stop Bridge*, *Buka Studio*, *Cek Status*), lalu klik **Buka Studio**.
 
 ### Mengenal 3 Tab Utama di ArcMap Studio
-- **AI Spatial Chat:** Layar percakapan langsung ke sesi `.mxd` aktif (terpisah dari Pengaturan API agar API Key selalu aman saat presentasi atau screen-share), dengan respons tabel rapi dan pengaman anti-loop.
-- **Pengaturan API:** Pilihan provider AI (`Pollinations`, `Google Gemini 4 / 3.8 / 3.5` dengan penyaringan Free Tier & auto-fallback saat trafik tinggi, `FreeLLMAPI (Local)` pada `http://127.0.0.1:31415`, `Groq`, `Cerebras`, `NVIDIA NIM`, `OpenRouter`, `DeepSeek`, `9Router`, dan `Ollama`), dilengkapi masking API Key, pintasan portal masing-masing provider, dan tombol **Tes Koneksi**.
+- **AI Spatial Chat:** Layar percakapan langsung ke sesi `.mxd` aktif (terpisah dari Pengaturan API), dengan mode kompak otomatis untuk Pollinations Gratis dan pengaman anti-loop.
+- **Pengaturan API:** Pilihan provider AI (`Pollinations` gratis / opsional API Key, `Google Gemini 4 / 3.8 / 3.5` dengan penyaringan Free Tier & auto-fallback saat trafik tinggi, `FreeLLMAPI (Local)` pada `http://127.0.0.1:31415`, `Groq`, `Cerebras`, `NVIDIA NIM`, `OpenRouter`, `DeepSeek`, `9Router`, dan `Ollama`), dilengkapi masking API Key, pintasan portal masing-masing provider, dan tombol **Tes Koneksi**.
 - **Server & Lisensi:**
-  - **Sinkronkan Klien & Skill (1 Klik):** Mendaftarkan **27 tool ArcMap** di port tetap `http://127.0.0.1:8001/mcp` (termasuk pembuatan **tabel vektor langsung ke Page Layout** dengan pencocokan kolom pintar non-destruktif, ekspor multi-layer otomatis buat folder, label multi-baris berhalo, dan filter wilayah 1-klik + Auto Zoom) beserta skill *CAT Spatial Specialist* ke seluruh AI Agent lokal.
-  - **Aktifkan Cloud Relay:** Menghubungkan sesi ArcMap Anda ke gateway `https://mcpro.ahzastudio.web.id/mcp` sehingga tetap bisa diakses dari Claude.ai Web, ChatGPT, atau AI Cloud meski komputer Anda hanya menginstal ArcMap tanpa ArcGIS Pro.
+  - **Sinkronkan Klien & Skill (1 Klik):** Mendaftarkan **27 tool ArcMap** di port tetap `http://127.0.0.1:8001/mcp` beserta skill *CAT Spatial Specialist* ke seluruh AI Agent lokal.
+  - **Aktifkan Cloud Relay:** Menghubungkan sesi ArcMap Anda ke gateway `https://mcpro.ahzastudio.web.id/mcp` meski komputer hanya menginstal ArcMap tanpa ArcGIS Pro.
 
 ---
 
-## 5. Fitur & Alur Kerja Siap Pakai v1.6.5
+## 5. Fitur & Alur Kerja Siap Pakai v1.6.6
 
 - **Tabel Daftar Koordinat Vektor di Layout Mengikuti Contoh Referensi (ArcMap 10.x & ArcGIS Pro):**
   > "Buatkan tabel daftar koordinat dari layer Titik_Koordinat mengikuti contoh gambar (No, Nama, X, Y) tanpa desimal lalu masukkan ke layout aktif."
